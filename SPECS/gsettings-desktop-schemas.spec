@@ -2,7 +2,7 @@
 
 Name:           gsettings-desktop-schemas
 Version:        3.8.2
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        A collection of GSettings schemas
 
 Group:          System Environment/Libraries
@@ -69,6 +69,12 @@ fi
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.2-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 3.8.2-2
+- Mass rebuild 2013-12-27
+
 * Tue May 14 2013 Richard Hughes <rhughes@redhat.com> - 3.8.2-1
 - Update to 3.8.2
 
