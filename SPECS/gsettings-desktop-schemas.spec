@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           gsettings-desktop-schemas
-Version:        3.8.2
-Release:        3%{?dist}
+Version:        3.14.2
+Release:        1%{?dist}
 Summary:        A collection of GSettings schemas
 
 Group:          System Environment/Libraries
@@ -10,7 +10,7 @@ License:        LGPLv2+
 # no homepage exists for this component
 URL:            http://bugzilla.gnome.org/enter_bug.cgi?product=gsettings-desktop-schemas
 #VCS: git:git://git.gnome.org/gsettings-desktop-schemas
-Source:         http://download.gnome.org/sources/%{name}/3.8/%{name}-%{version}.tar.xz
+Source:         http://download.gnome.org/sources/%{name}/3.14/%{name}-%{version}.tar.xz
 
 BuildRequires: glib2-devel >= 2.31.0
 BuildRequires: intltool
@@ -25,7 +25,7 @@ settings shared by various components of a desktop.
 %package        devel
 Summary:        Development files for %{name}
 Group:          Development/Libraries
-Requires:       %{name} = %{version}-%{release}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
 
 %description    devel
 The %{name}-devel package contains libraries
@@ -69,6 +69,10 @@ fi
 
 
 %changelog
+* Thu Apr 30 2015 Bastien Nocera <bnocera@redhat.com> 3.14.2-1
+- Update to 3.14.2
+Resolves: #1174444
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.8.2-3
 - Mass rebuild 2014-01-24
 
