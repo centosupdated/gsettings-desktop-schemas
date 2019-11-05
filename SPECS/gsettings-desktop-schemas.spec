@@ -1,18 +1,25 @@
 %global debug_package %{nil}
 
 Name:           gsettings-desktop-schemas
-Version:        3.28.1
-Release:        1%{?dist}
+Version:        3.32.0
+Release:        3%{?dist}
 Summary:        A collection of GSettings schemas
 
 License:        LGPLv2+
 # no homepage exists for this component
 URL:            http://bugzilla.gnome.org/enter_bug.cgi?product=gsettings-desktop-schemas
-Source0:        http://download.gnome.org/sources/%{name}/3.28/%{name}-%{version}.tar.xz
+Source0:        http://download.gnome.org/sources/%{name}/3.32/%{name}-%{version}.tar.xz
+Source1:        org.gnome.desktop.interface.gschema.override
 
-BuildRequires: glib2-devel >= 2.31.0
-BuildRequires: intltool
-BuildRequires: gobject-introspection-devel
+# https://bugzilla.redhat.com/show_bug.cgi?id=1709937
+Patch0:         add-mount-removable-storage-devices-as-read-only-option.patch
+# Backport from 3.33.1
+Patch1:         0001-schemas-Add-enable-hot-corners-setting.patch
+
+BuildRequires:  gettext
+BuildRequires:  glib2-devel >= 2.31.0
+BuildRequires:  gobject-introspection-devel
+BuildRequires:  meson
 
 # Older versions need the "scroll-method" key that was removed in 3.19.3
 Conflicts: control-center < 1:3.19.3
@@ -21,9 +28,14 @@ Conflicts: mutter < 3.19.3
 
 Requires: glib2 >= 2.31.0
 
+# Recommend the default fonts set in the schemas
+Recommends: font(cantarell)
+Recommends: font(sourcecodepro)
+
 %description
 gsettings-desktop-schemas contains a collection of GSettings schemas for
 settings shared by various components of a desktop.
+
 
 %package        devel
 Summary:        Development files for %{name}
@@ -35,18 +47,26 @@ and header files for developing applications that use %{name}.
 
 
 %prep
-%setup -q
+%autosetup -p1
 
 
 %build
-%configure --disable-schemas-compile --enable-introspection=yes
-make %{?_smp_mflags}
+%meson
+%meson_build
 
 
 %install
-%make_install
+%meson_install
+
+# Restore old monospace default
+cp -a %{SOURCE1} %{buildroot}%{_datadir}/glib-2.0/schemas
 
 %find_lang %{name} --with-gnome
+
+
+%check
+# Test that the schemas compile
+glib-compile-schemas --dry-run --strict $RPM_BUILD_ROOT%{_datadir}/glib-2.0/schemas
 
 
 %files -f %{name}.lang
@@ -65,6 +85,22 @@ make %{?_smp_mflags}
 
 
 %changelog
+* Tue Jul 23 2019 Florian Müllner <fmuellner@redhat.com> - 3.32-0-3
+- Backport 'enable-hot-corners' setting
+  Resolves: #1704355
+
+* Tue Jun 04 2019 Florian Müllner <fmuellner@redhat.com> - 3.32.0-2
+- Restore previous monospace font default
+  Resolves: #1715761
+
+* Thu May 23 2019 Florian Müllner <fmuellner@redhat.com> - 3.32.0-1
+- Update to 3.32.0
+  Resolves: #1698930
+
+* Wed May 15 2019 Ondrej Holy <oholy@redhat.com> - 3.28.1-2
+- Add mount-removable-storage-devices-as-read-only option
+- Resovles: #1709937
+
 * Tue Sep 04 2018 Kalev Lember <klember@redhat.com> - 3.28.1-1
 - Update to 3.28.1
 
