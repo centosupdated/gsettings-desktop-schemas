@@ -2,7 +2,7 @@
 
 Name:           gsettings-desktop-schemas
 Version:        3.32.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        A collection of GSettings schemas
 
 License:        LGPLv2+
@@ -15,6 +15,7 @@ Source1:        org.gnome.desktop.interface.gschema.override
 Patch0:         add-mount-removable-storage-devices-as-read-only-option.patch
 # Backport from 3.33.1
 Patch1:         0001-schemas-Add-enable-hot-corners-setting.patch
+Patch2:         0001-Add-a-setting-for-overlay-scrolling.patch
 
 BuildRequires:  gettext
 BuildRequires:  glib2-devel >= 2.31.0
@@ -85,6 +86,10 @@ glib-compile-schemas --dry-run --strict $RPM_BUILD_ROOT%{_datadir}/glib-2.0/sche
 
 
 %changelog
+* Thu Nov 21 2019 Benjamin Otte <otte@redhat.com> - 3.32-0-4
+- Backport setting for overlay scrolling
+  Resolves: #1723464
+
 * Tue Jul 23 2019 Florian Müllner <fmuellner@redhat.com> - 3.32-0-3
 - Backport 'enable-hot-corners' setting
   Resolves: #1704355
