@@ -2,7 +2,7 @@
 
 Name:           gsettings-desktop-schemas
 Version:        3.32.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        A collection of GSettings schemas
 
 License:        LGPLv2+
@@ -32,6 +32,7 @@ Requires: glib2 >= 2.31.0
 # Recommend the default fonts set in the schemas
 Recommends: font(cantarell)
 Recommends: font(sourcecodepro)
+Recommends: font(dejavusansmono)
 
 %description
 gsettings-desktop-schemas contains a collection of GSettings schemas for
@@ -86,6 +87,10 @@ glib-compile-schemas --dry-run --strict $RPM_BUILD_ROOT%{_datadir}/glib-2.0/sche
 
 
 %changelog
+* Mon Jun 29 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.32.0-5
+- Recommend DejaVu Sans Mono font as the default monospace font
+  Resolves: #1656262
+
 * Thu Nov 21 2019 Benjamin Otte <otte@redhat.com> - 3.32-0-4
 - Backport setting for overlay scrolling
   Resolves: #1723464
