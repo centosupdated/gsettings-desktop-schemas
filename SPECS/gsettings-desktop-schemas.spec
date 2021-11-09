@@ -2,7 +2,7 @@
 
 Name:           gsettings-desktop-schemas
 Version:        3.32.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        A collection of GSettings schemas
 
 License:        LGPLv2+
@@ -16,6 +16,7 @@ Patch0:         add-mount-removable-storage-devices-as-read-only-option.patch
 # Backport from 3.33.1
 Patch1:         0001-schemas-Add-enable-hot-corners-setting.patch
 Patch2:         0001-Add-a-setting-for-overlay-scrolling.patch
+Patch3:         0001-schemas-Add-new-lockdown-setting-for-password-showing.patch
 
 BuildRequires:  gettext
 BuildRequires:  glib2-devel >= 2.31.0
@@ -87,6 +88,10 @@ glib-compile-schemas --dry-run --strict $RPM_BUILD_ROOT%{_datadir}/glib-2.0/sche
 
 
 %changelog
+* Tue Jul 20 2021 Ray Strode <rstrode@redhat.com> - 3.32.0-6
+- Add setting for locking down Show Password in entries
+  Related: #1770302
+
 * Mon Jun 29 2020 Carlos Garnacho <cgarnach@redhat.com> - 3.32.0-5
 - Recommend DejaVu Sans Mono font as the default monospace font
   Resolves: #1656262
